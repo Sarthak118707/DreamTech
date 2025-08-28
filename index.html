@@ -60,7 +60,64 @@
 
     /* Testimonials */
     .testimonials .quote{padding:18px; border:1px solid rgba(122,97,255,.25); border-radius:16px; background:rgba(255,255,255,.02); box-shadow:var(--shadow)}
-  </style>
+  
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr; /* stack content */
+    text-align: center;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .navlinks {
+    margin-left: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navlinks a {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .btn {
+    display: block;
+    margin: 10px auto;
+    width: fit-content;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* services/testimonials stack */
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
+
+</style>
 </head>
 <body class="circuit bg-glow">
   <div id="particles-js"></div>
