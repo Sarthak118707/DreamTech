@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data — Sarthak</title>
+  <style>
+    :root {
+      --bg:#0a0b10; --text:#e6e6f0; --muted:#9aa0b4;
+      --primary:#5af5ff; --accent:#7b61ff;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+    *{box-sizing:border-box;}
+    body {
+      margin:0; font-family:sans-serif;
+      color:var(--text); background:var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* Background layers */
+    #particles-js{position:fixed; inset:0; z-index:-3;}
+    .circuit::before{
+      content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.25;
+      background-image:
+        linear-gradient(transparent 24px, rgba(123,97,255,.12) 25px, transparent 26px),
+        linear-gradient(90deg, transparent 24px, rgba(90,245,255,.12) 25px, transparent 26px);
+      background-size:26px 26px;
+    }
+    .bg-glow::before, .bg-glow::after{
+      content:""; position:fixed; inset:-200vmax; z-index:-4; filter:blur(40px);
+      background:
+        radial-gradient(40vmax 40vmax at 20% 15%, rgba(123,97,255,.18), transparent 60%),
+        radial-gradient(40vmax 40vmax at 80% 85%, rgba(90,245,255,.14), transparent 60%);
+      animation: float 30s linear infinite;
+    }
+    .bg-glow::after{animation-direction:reverse; opacity:.8}
+    @keyframes float{to{transform:translate3d(3%, -3%, 0)}}
+
+    header{position:sticky; top:0; backdrop-filter: blur(10px);
+      background:rgba(10,11,16,.6); border-bottom:1px solid rgba(122,97,255,.2); z-index:5;}
+    .container{max-width:1100px; margin:auto; padding:18px;}
+    nav{display:flex; align-items:center; gap:14px;}
+    .brand{font-weight:800;} .brand span{color:var(--primary);}
+    .navlinks{margin-left:auto; display:flex; gap:8px;}
+    .navlinks a{
+      padding:10px 14px; border-radius:999px; text-decoration:none; color:var(--text);
+      border:1px solid rgba(122,97,255,.28); transition:.25s;
+    }
+    .navlinks a:hover{border-color:var(--primary); box-shadow:0 0 0 3px rgba(90,245,255,.15);}
+    .active{background:linear-gradient(90deg, rgba(123,97,255,.25), rgba(90,245,255,.2));}
+
+    h1{margin:12px 0 6px;}
+    p{color:var(--muted);}
+
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;}
+    .card{
+      padding:18px; border-radius:16px;
+      border:1px solid rgba(122,97,255,.25); background:rgba(255,255,255,.02);
+      box-shadow:var(--shadow);
+      transform:translateY(20px); opacity:0; animation:rise .6s ease forwards;
+    }
+    .card:nth-child(1){animation-delay:.1s;}
+    .card:nth-child(2){animation-delay:.3s;}
+    .card:nth-child(3){animation-delay:.5s;}
+    .card:nth-child(4){animation-delay:.7s;}
+    @keyframes rise{to{transform:translateY(0); opacity:1;}}
+
+    .price{font-size:20px; font-weight:bold; color:var(--primary);}
+    .btn{
+      display:inline-block; margin-top:10px; padding:10px 14px;
+      border-radius:12px; border:1px solid rgba(90,245,255,.35);
+      color:var(--text); background:none;
+      text-decoration:none; transition:.2s; cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(90,245,255,.18);}
+
+    /* Cart Section */
+    .cart {
+      margin-top:40px; padding:20px; border-radius:16px;
+      border:1px solid rgba(122,97,255,.25); background:rgba(255,255,255,.03);
+    }
+    .cart h2{margin-top:0;}
+    .cart-item{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.05);}
+    .cart-total{font-size:18px; font-weight:bold; margin-top:10px;}
+  </style>
+</head>
+<body class="circuit bg-glow">
+  <div id="particles-js"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">&lt;<span>DreamTech</span>/&gt;</div>
+        <div class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="work.html">Work</a>
+          <a class="active" href="data.html">Data</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Datasets for Sale</h1>
+    <p>Curated, ready-to-use datasets for developers and analysts.</p>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Ultimate Hacking Tool</h3>
+        <p>But at own risk.</p>
+        <div class="price">₹1999</div>
+        <button class="btn" onclick="addToCart('Ultimate Hacking Tool',1999)">Add to Cart</button>
+        <button class="btn" onclick="payNow(1999)">Buy Now</button>
+      </article>
+      <article class="card">
+        <h3>Hacking Tool</h3>
+        <p>It only for educational purposes.</p>
+        <div class="price">₹999</div>
+        <button class="btn" onclick="addToCart('Hacking Tool',999)">Add to Cart</button>
+        <button class="btn" onclick="payNow(999)">Buy Now</button>
+      </article>
+      <article class="card">
+        <h3>Weather Data Reader</h3>
+        <p>10 years of global hourly weather readings sensor.</p>
+        <div class="price">₹499</div>
+        <button class="btn" onclick="addToCart('Weather Data Reader sensor',499)">Add to Cart</button>
+        <button class="btn" onclick="payNow(499)">Buy Now</button>
+      </article>
+      <article class="card">
+        <h3>Coming Soon</h3>
+        <p>Historical OHLC data for 500+ tickers.</p>
+        <div class="price">₹XXX</div>
+        <button class="btn" onclick="addToCart('Stock Market',79)">Add to Cart</button>
+        <button class="btn" onclick="payNow(79)">Buy Now</button>
+      </article>
+      <article class="card">
+        <h3>Coming Soon</h3>
+        <p>Historical OHLC data for 500+ tickers.</p>
+        <div class="price">₹XXX</div>
+        <button class="btn" onclick="addToCart('Stock Market',79)">Add to Cart</button>
+        <button class="btn" onclick="payNow(79)">Buy Now</button>
+      </article>
+      <article class="card">
+        <h3>Coming Soon</h3>
+        <p>Historical OHLC data for 500+ tickers.</p>
+        <div class="price">₹XXX</div>
+        <button class="btn" onclick="addToCart('Coming Soon',79)">Add to Cart</button>
+        <button class="btn" onclick="payNow(79)">Buy Now</button>
+      </article>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart">
+      <h2>🛒 Your Cart</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total">Total: ₹<span id="cart-total">0</span></div>
+      <button class="btn" onclick="checkout()">Proceed to Pay</button>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    // Background particles
+    particlesJS('particles-js',{
+      particles:{ number:{ value:70, density:{ enable:true, value_area:900 } },
+        color:{ value:'#7b61ff' }, shape:{ type:'circle' },
+        opacity:{ value:.35 }, size:{ value:3, random:true },
+        line_linked:{ enable:true, distance:140, color:'#5af5ff', opacity:.25, width:1 },
+        move:{ enable:true, speed:1.2 }
+      },
+      interactivity:{ events:{ onhover:{ enable:true, mode:'grab' } }, 
+        modes:{ grab:{ distance:160, line_linked:{ opacity:.45 } } } },
+      retina_detect:true
+    });
+
+    // Cart logic
+    let cart=[];
+    function addToCart(name,price){
+      cart.push({name,price});
+      renderCart();
+    }
+    function renderCart(){
+      const cartItems=document.getElementById('cart-items');
+      cartItems.innerHTML="";
+      let total=0;
+      cart.forEach(item=>{
+        total+=item.price;
+        cartItems.innerHTML+=`<div class="cart-item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+      });
+      document.getElementById('cart-total').innerText=total;
+    }
+    function checkout(){
+      let total=cart.reduce((sum,item)=>sum+item.price,0);
+      if(total<=0){alert("Cart is empty");return;}
+      payNow(total);
+    }
+    function payNow(amount){
+      var options={
+        "key":"rzp_test_yourapikeyhere", // Replace with your Razorpay key
+        "amount":amount*100,
+        "currency":"INR",
+        "name":"Sarthak Store",
+        "description":"Purchase from Data",
+        "theme":{"color":"#7b61ff"},
+        "handler":function (response){
+          alert("✅ Payment Successful! ID: "+response.razorpay_payment_id);
+          cart=[]; renderCart();
+        }
+      };
+      var rzp=new Razorpay(options);
+      rzp.open();
+    }
+  </script>
+</body>
+</html>

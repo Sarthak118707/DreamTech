@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sarthak — Tech Portfolio</title>
+  <style>
+    :root{
+      --bg:#0a0b10; --panel:#0f1120; --text:#e6e6f0; --muted:#9aa0b4;
+      --primary:#5af5ff; --accent:#7b61ff; --success:#67f79f;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:sans-serif; color:var(--text); background:var(--bg); overflow-x:hidden}
+    #particles-js{position:fixed; inset:0; z-index:-3;}
+    .circuit::before{
+      content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.25;
+      background-image:
+        linear-gradient(transparent 24px, rgba(123,97,255,.12) 25px, transparent 26px),
+        linear-gradient(90deg, transparent 24px, rgba(90,245,255,.12) 25px, transparent 26px);
+      background-size: 26px 26px;
+    }
+    .bg-glow::before, .bg-glow::after{
+      content:""; position:fixed; inset:-200vmax; z-index:-4; filter:blur(40px);
+      background:
+        radial-gradient(40vmax 40vmax at 20% 15%, rgba(123,97,255,.18), transparent 60%),
+        radial-gradient(40vmax 40vmax at 80% 85%, rgba(90,245,255,.14), transparent 60%);
+      animation: float 30s linear infinite;
+    }
+    .bg-glow::after{animation-direction:reverse; opacity:.8}
+    @keyframes float{to{transform:translate3d(3%, -3%, 0)}}
+
+    header{position:sticky; top:0; backdrop-filter: blur(10px); background:rgba(10,11,16,.6); border-bottom:1px solid rgba(122,97,255,.2)}
+    .container{max-width:1100px; margin:auto; padding:18px}
+    nav{display:flex; align-items:center; gap:14px;}
+    .brand{font-weight:800} .brand span{color:var(--primary)}
+    .navlinks{margin-left:auto; display:flex; gap:8px}
+    .navlinks a{padding:10px 14px; border-radius:999px; text-decoration:none; color:var(--text); border:1px solid rgba(122,97,255,.28); transition:.25s}
+    .navlinks a:hover{border-color:var(--primary); box-shadow:0 0 0 3px rgba(90,245,255,.15)}
+    .active{background:linear-gradient(90deg, rgba(123,97,255,.25), rgba(90,245,255,.2));}
+
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center; padding:40px 18px}
+    .card{background:rgba(255,255,255,.02); border:1px solid rgba(123,97,255,.25); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin-bottom:20px; transform:translateY(20px); opacity:0; animation:rise .6s ease forwards}
+    @keyframes rise{to{transform:translateY(0); opacity:1}}
+
+    .btn{padding:12px 16px; border-radius:12px; border:1px solid rgba(90,245,255,.35); color:var(--text); text-decoration:none; transition:.2s}
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(90,245,255,.18)}
+    .btn.primary{background:linear-gradient(90deg, rgba(90,245,255,.25), rgba(123,97,255,.25))}
+
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+
+    /* Skills */
+    .skills .skill{margin:12px 0}
+    .skills .label{display:flex; justify-content:space-between; margin-bottom:6px; color:var(--muted)}
+    .bar{height:10px; border-radius:999px; background:#14162a; border:1px solid rgba(123,97,255,.25); overflow:hidden}
+    .bar > span{display:block; height:100%; background:linear-gradient(90deg, rgba(90,245,255,.6), rgba(123,97,255,.6)); width:0; animation:fill 1.4s ease forwards}
+    .skills .s1{animation-delay:.0s; --w:95%} .skills .s2{animation-delay:.2s; --w:90%} .skills .s3{animation-delay:.4s; --w:85%}
+    .skills .s4{animation-delay:.6s; --w:80%} .skills .s5{animation-delay:.8s; --w:75%}
+    @keyframes fill{to{width:var(--w)}}
+
+    /* Testimonials */
+    .testimonials .quote{padding:18px; border:1px solid rgba(122,97,255,.25); border-radius:16px; background:rgba(255,255,255,.02); box-shadow:var(--shadow)}
+  </style>
+</head>
+<body class="circuit bg-glow">
+  <div id="particles-js"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">&lt;<span>DreamTech</span>/&gt;</div>
+        <div class="navlinks">
+          <a class="active" href="index.html">Home</a>
+          <a href="work.html">Work</a>
+          <a href="data.html">Data</a>
+          <a href="shop.html">Shop</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <h1>Hi, I'm Sarthak — I build fast, modern web experiences.</h1>
+        <p>Full-stack developer focused on clean UI, performance, and data products. Explore my work, datasets, and get in touch.</p>
+        <div class="cta">
+          <a class="btn primary" href="work.html">See My Work →</a>
+          <a class="btn" href="data.html">Browse Datasets</a>
+          <a class="btn" href="contact.html">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="card">
+      <h2>Services</h2>
+      <div class="grid">
+        <div><h3>💻 Web Development</h3><p>Custom websites & apps with performance focus.</p></div>
+        <div><h3>📊 Data Solutions</h3><p>Curated datasets & custom data pipelines.-- Coming soon</p></div>
+        <div><h3>🎨 UI/UX Design</h3><p>Smooth, modern interfaces with animations.-- Coming soon</p></div>
+        <div><h3>🤝 Consulting</h3><p>Guidance on scalability & performance.</p></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="card skills">
+      <h2>Skills</h2>
+      <div class="skill"><div class="label"><span>HTML/CSS</span><span>95%</span></div><div class="bar"><span class="s1"></span></div></div>
+      <div class="skill"><div class="label"><span>C++</span><span>70%</span></div><div class="bar"><span class="s5"></span></div></div>
+      <div class="skill"><div class="label"><span>Python</span><span>80%</span></div><div class="bar"><span class="s3"></span></div></div>
+      <div class="skill"><div class="label"><span>JavaScript</span><span>70%</span></div><div class="bar"><span class="s5"></span></div></div>
+      <div class="skill"><div class="label"><span>Java - Coming soon</span><span>0%</span></div><div class="bar"><span class="s0"></span></div></div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="card testimonials">
+      <h2>Testimonials</h2>
+      <div class="grid">
+        <div class="quote"><p>“A blazing-fast site with great animations.”</p><p class="muted">- Sarthak Dumbhare</p></div>
+        <div class="quote"><p>“Great communication, the dashboards are spot-on.”</p><p class="muted">coming soon</p></div>
+        <div class="quote"><p>“The data work saved us weeks of effort. Clean results.”</p><p class="muted">coming soon</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center; padding:20px; color:var(--muted)">
+    © <span id="y"></span> Sarthak · Built with HTML, CSS, JS
+  </footer>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS('particles-js',{
+      particles:{ number:{ value:70, density:{ enable:true, value_area:900 } },
+        color:{ value:'#7b61ff' }, shape:{ type:'circle' },
+        opacity:{ value:.35 }, size:{ value:3, random:true },
+        line_linked:{ enable:true, distance:140, color:'#5af5ff', opacity:.25, width:1 },
+        move:{ enable:true, speed:1.2 }
+      },
+      interactivity:{ events:{ onhover:{ enable:true, mode:'grab' } }, 
+        modes:{ grab:{ distance:160, line_linked:{ opacity:.45 } } } },
+      retina_detect:true
+    });
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
